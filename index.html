@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>АНДРІЙ ТАБОРОВ — VINEYARD UKRAINE</title>
+  <title>ANDRII TABOROV — VINEYARD UKRAINE</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,30 +69,6 @@
       pointer-events: none;
     }
 
-    .qr-container-box {
-      background: transparent;
-      padding: 8px 0 0 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      flex: 1;
-    }
-
-    .qr-container-box img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      image-rendering: crisp-edges;
-      transition: transform 0.25s ease;
-    }
-
-    .qr-container-box img:hover {
-      transform: scale(1.02);
-    }
-
     .btn-strict {
       border: 1px solid var(--border-line);
       background: transparent;
@@ -100,7 +76,8 @@
       transition: all 0.2s ease;
     }
 
-    .btn-strict:hover {
+    .btn-strict:hover,
+    .btn-strict[aria-pressed="true"] {
       background: #ffffff;
       color: #000000;
       border-color: #ffffff;
@@ -131,10 +108,10 @@
   <header class="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4">
     <div class="flex flex-wrap items-center gap-3 sm:gap-5">
       <div class="flex items-center gap-3">
-        
         <a href="https://t.me/ANDRII_TABOROV" target="_blank" rel="noopener noreferrer"
+           data-i18n="brandName"
            class="font-mono-tech text-xs sm:text-sm tracking-[0.22em] uppercase text-white font-medium hover:text-zinc-300 transition-colors">
-          АНДРІЙ ТАБОРОВ
+          ANDRII TABOROV
         </a>
       </div>
 
@@ -143,22 +120,28 @@
       <!-- СОЦІАЛЬНІ ІКОНКИ -->
       <div class="flex items-center gap-2">
         <!-- Telegram -->
-        <a href="https://t.me/ANDRII_TABOROV" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Telegram">
+        <a href="https://t.me/ANDRII_TABOROV" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Telegram" aria-label="Telegram">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.36-1.77 4.85-1.78.11 0 .35.03.5.15.13.11.17.26.19.37 0 .07.02.24 0 .38z"/></svg>
         </a>
         <!-- Телефон -->
-        <a href="tel:+380689012110" class="social-icon-btn" title="Телефон">
+        <a href="tel:+380689012110" class="social-icon-btn" title="Phone" aria-label="Phone">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         </a>
         <!-- Instagram -->
-        <a href="https://instagram.com/aotaborov" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Instagram">
+        <a href="https://instagram.com/aotaborov" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Instagram" aria-label="Instagram">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
       </div>
     </div>
 
-    <div class="font-mono-tech text-[11px] sm:text-xs tracking-[0.22em] uppercase text-zinc-500">
-      VINEYARD UKRAINE
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1" role="group" aria-label="Language switcher">
+        <button id="langEn" onclick="setLang('en')" class="btn-strict font-mono-tech text-[10px] tracking-[0.16em] uppercase px-2 py-1 cursor-pointer">EN</button>
+        <button id="langUk" onclick="setLang('uk')" class="btn-strict font-mono-tech text-[10px] tracking-[0.16em] uppercase px-2 py-1 cursor-pointer">UA</button>
+      </div>
+      <div class="font-mono-tech text-[11px] sm:text-xs tracking-[0.22em] uppercase text-zinc-500">
+        VINEYARD UKRAINE
+      </div>
     </div>
   </header>
 
@@ -170,11 +153,11 @@
       <div class="flex flex-col border-b md:border-b-0 md:border-r border-strict">
         <div class="px-5 py-3 border-b border-strict flex items-center justify-between bg-black/50">
           <span id="photoLabel" class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-zinc-400">
-            ПОРТРЕТ // 01
+            PORTRAIT // 01
           </span>
           <button id="togglePhotoBtn" onclick="togglePhoto()"
                   class="btn-strict font-mono-tech text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 cursor-pointer">
-            [ СЦЕНА / БАС ]
+            [ STAGE / BASS ]
           </button>
         </div>
 
@@ -182,58 +165,66 @@
              onclick="window.open('https://t.me/ANDRII_TABOROV', '_blank')">
           <img id="mainPhoto"
                src="portrait.jpg"
-               alt="Андрій Таборов"
+               alt="Andrii Taborov"
                onerror="handleMissingImg(this, 'portrait.jpg')" />
           <div class="portrait-vignette"></div>
 
           <div id="photoFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-zinc-950">
-            <span class="font-mono-tech text-xs tracking-[0.2em] text-zinc-500 uppercase mb-2">[ ОЧІКУЄ ФАЙЛ ]</span>
+            <span data-i18n="awaitingFile" class="font-mono-tech text-xs tracking-[0.2em] text-zinc-500 uppercase mb-2">[ AWAITING FILE ]</span>
             <span id="missingFileName" class="font-mono-tech text-sm text-zinc-300">portrait.jpg</span>
           </div>
         </div>
       </div>
 
-<!-- RIGHT COLUMN: ТЕКСТ + КОМПАКТНИЙ QR МОНОБАНКИ (ЛІРУЧ QR, ПРАВОРУЧ ПОЯСНЕННЯ) -->
+      <!-- RIGHT COLUMN: ТЕКСТ + КОМПАКТНИЙ QR МОНОБАНКИ -->
       <div class="flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-black/40">
 
         <!-- Intro Text & Bio -->
         <div class="pb-6 sm:pb-8 border-b border-strict">
-          <h2 class="font-mono-tech text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-semibold mb-3">
-            Музикант, служитель
+          <h2 data-i18n="roleTitle" class="font-mono-tech text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-semibold mb-3">
+            MUSICIAN, MINISTER
           </h2>
-          
-          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-3">
-            Андрій — фахівець із багатим досвідом, чия діяльність охоплює участь в музичних гуртах, налаштування концертного обладнання, роботи в студії звукозапису SAT Records, аранжування та запису музичних проектів. Він є досвідченим гітаристом та басистом, грає на інших традиційних та етнічних інструментах в прославленні, займається з музикантами-початківцями, керує використанням технічного потенціалу та саунддизайну на сцені. Окрім цього, Андрій володіє технічними навичками універсального спрямування — від роботи з електронікою до реновацій музінструментів та інших виробів.
-          </p>
 
-          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-4">
-            Його творче життя тісно пов'язане з християнським служінням.  Оскільки він є рукопокладеним на дияконство, звершення таїнств, проповідь Слова та роботу з дітьми, він продовжує це служіння в містах Великий Березний та Ужгород. Андрій є художнім керівником гурту прославлення <strong class="text-white">F.Worship</strong> — команди, що створює сучасну християнську музику, об'єднуючи людей навколо спільного поклоніння <a href="https://www.instagram.com/family_of_christ_church/" target="_blank" >у церкві <strong class="text-white">Сім'я Христа м.Ужгород</strong> </a>(Виноградник).
-          </p>
+          <p id="bioPara1" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-3"></p>
 
-          <!-- Логотип F.Worship на 70% ширини текстового блоку -->
-          <div class="pt-2 flex justify-center">
-            <a href="https://andriitab.github.io/fworship/" target="_blank" rel="noopener noreferrer" 
-               class="block w-[70%] p-3 border border-strict bg-black/60 hover:bg-black/90 transition-all text-center group">
+          <p id="bioPara2" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-4"></p>
+
+          <!-- Логотип F.Worship без рамки -->
+          <div class="pt-1 pb-4 flex justify-center">
+            <a href="https://andriitab.github.io/fworship/" target="_blank" rel="noopener noreferrer"
+               class="block w-[70%] text-center group">
               <img src="logo-fworship.png" alt="F.Worship" class="w-full h-auto object-contain filter brightness-90 group-hover:brightness-100 transition-all" />
+            </a>
+          </div>
+
+          <!-- Розповідь про Living Pad -->
+          <p id="padStory" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-4"></p>
+
+          <!-- Логотип Living Pad без рамки, відповідного розміру -->
+          <div class="pt-1 flex justify-center">
+            <a href="https://andriitab.github.io/padapp/" target="_blank" rel="noopener noreferrer"
+               class="block w-[70%] text-center group" title="Living Pad">
+              <img src="https://andriitab.github.io/padapp/icon-512.png" alt="Living Pad"
+                   class="w-28 h-28 sm:w-32 sm:h-32 mx-auto object-contain filter brightness-90 group-hover:brightness-100 transition-all" />
             </a>
           </div>
         </div>
 
-        <!-- Monobank QR (Компактний: зліва QR, справа пояснення з посиланням) -->
+        <!-- Monobank QR -->
         <div class="pt-6 sm:pt-8 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-4">
-            <span class="font-mono-tech text-xs tracking-[0.2em] uppercase text-zinc-400">
-              MONOBANK // НА РОЗВИТОК
+            <span data-i18n="monoLabel" class="font-mono-tech text-xs tracking-[0.2em] uppercase text-zinc-400">
+              MONOBANK // SUPPORT
             </span>
-            <span class="font-mono-tech text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
-              БАНКА
+            <span data-i18n="jarLabel" class="font-mono-tech text-[11px] tracking-[0.16em] text-zinc-500 uppercase">
+              JAR
             </span>
           </div>
 
           <div class="flex flex-row items-center gap-5 bg-black/30 p-4 border border-strict">
-            <!-- QR-код зліва (менший розмір) -->
+            <!-- QR-код зліва -->
             <div class="w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
-              <a href="https://send.monobank.ua/jar/5fWd6s7B8V" target="_blank" rel="noopener noreferrer" class="block w-full h-full flex items-center justify-center cursor-pointer group" title="Відкрити банку Monobank">
+              <a href="https://send.monobank.ua/jar/5fWd6s7B8V" target="_blank" rel="noopener noreferrer" class="block w-full h-full flex items-center justify-center cursor-pointer group" title="Monobank Jar">
                 <img src="qr-mono.png"
                      alt="QR Monobank"
                      class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-105"
@@ -243,12 +234,11 @@
 
             <!-- Пояснення праворуч -->
             <div class="flex flex-col justify-center">
-              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-3">
-                Підтримати розвиток проєктів та ініціатив можна за допомогою QR-коду або перейшовши за посиланням.
-              </p>
-              <a href="https://send.monobank.ua/jar/5fWd6s7B8V" target="_blank" rel="noopener noreferrer" 
+              <p id="monoDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-3"></p>
+              <a href="https://send.monobank.ua/jar/5fWd6s7B8V" target="_blank" rel="noopener noreferrer"
+                 data-i18n="monoCta"
                  class="font-mono-tech text-[11px] sm:text-xs text-white underline underline-offset-4 hover:text-zinc-300 transition-colors inline-flex items-center gap-1">
-                <span>[ ПОПОВНИТИ БАНКУ ] </span>
+                <span>[ OPEN JAR ]</span>
               </a>
             </div>
           </div>
@@ -261,16 +251,112 @@
   <!-- FOOTER -->
   <footer class="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-3 pb-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-zinc-500 font-mono-tech text-[11px] tracking-[0.2em] uppercase">
     <span>VINEYARD UKRAINE</span>
-    <span>© 2026 АНДРІЙ ТАБОРОВ</span>
+    <span data-i18n="copyright">© 2026 ANDRII TABOROV</span>
   </footer>
 
   <script>
+    const I18N = {
+      en: {
+        htmlLang: 'en',
+        pageTitle: 'ANDRII TABOROV — VINEYARD UKRAINE',
+        brandName: 'ANDRII TABOROV',
+        roleTitle: 'MUSICIAN, MINISTER',
+        bioPara1: 'Andrii is a seasoned practitioner whose work spans playing in music bands, setting up live sound gear, working at SAT Records studio, arranging, and recording music projects. He is an experienced guitarist and bassist, plays other traditional and ethnic instruments in worship, mentors beginner musicians, and oversees technical potential and sound design on stage. He also brings broad hands-on technical skills—from electronics to instrument and craft renovations.',
+        bioPara2: 'His creative life is closely tied to Christian ministry. Ordained to the diaconate, celebrating sacraments, preaching the Word, and working with children, he serves in Velykyi Bereznyi and Uzhhorod. Andrii is the artistic leader of the worship band <strong class="text-white">F.Worship</strong>, a team creating modern Christian music and gathering people around shared worship <a href="https://www.instagram.com/family_of_christ_church/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-white">at <strong class="text-white">Family of Christ Church, Uzhhorod</strong></a> (Vineyard).',
+        padStory: 'Alongside live worship, he built <a href="https://andriitab.github.io/padapp/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-white hover:text-zinc-300">Living Pad</a>—a generative, living backdrop shaped with shifting harmonic layers and bright, shimmering accents like ions in motion, creating a deep atmosphere of worship while leaving room for the bass.',
+        monoLabel: 'MONOBANK // SUPPORT',
+        jarLabel: 'JAR',
+        monoDesc: 'You can support the development of projects and initiatives via the QR code or by following the link.',
+        monoCta: '[ OPEN JAR ]',
+        copyright: '© 2026 ANDRII TABOROV',
+        portrait01: 'PORTRAIT // 01',
+        stage02: 'STAGE // BASS // 02',
+        btnStage: '[ STAGE / BASS ]',
+        btnPortrait: '[ PORTRAIT ]',
+        awaitingFile: '[ AWAITING FILE ]',
+        imgAlt: 'Andrii Taborov'
+      },
+      uk: {
+        htmlLang: 'uk',
+        pageTitle: 'АНДРІЙ ТАБОРОВ — VINEYARD UKRAINE',
+        brandName: 'АНДРІЙ ТАБОРОВ',
+        roleTitle: 'МУЗИКАНТ, СЛУЖИТЕЛЬ',
+        bioPara1: 'Андрій — фахівець із багатим досвідом, чия діяльність охоплює участь в музичних гуртах, налаштування концертного обладнання, роботи в студії звукозапису SAT Records, аранжування та запису музичних проектів. Він є досвідченим гітаристом та басистом, грає на інших традиційних та етнічних інструментах в прославленні, займається з музикантами-початківцями, керує використанням технічного потенціалу та саунддизайну на сцені. Окрім цього, Андрій володіє технічними навичками універсального спрямування — від роботи з електронікою до реновацій музінструментів та інших виробів.',
+        bioPara2: 'Його творче життя тісно пов\'язане з християнським служінням. Оскільки він є рукопокладеним на дияконство, звершення таїнств, проповідь Слова та роботу з дітьми, він продовжує це служіння в містах Великий Березний та Ужгород. Андрій є художнім керівником гурту прославлення <strong class="text-white">F.Worship</strong> — команди, що створює сучасну християнську музику, об\'єднуючи людей навколо спільного поклоніння <a href="https://www.instagram.com/family_of_christ_church/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-white">у церкві <strong class="text-white">Сім\'я Христа м.Ужгород</strong></a> (Виноградник).',
+        padStory: 'Для живої гри та поклоніння він також створив сайт <a href="https://andriitab.github.io/padapp/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-white hover:text-zinc-300">Living Pad</a> — живий генеративний фон із рухомими шарами та легкими спалахами-іонами, що формує глибоку атмосферу поклоніння й залишає простір для баса.',
+        monoLabel: 'MONOBANK // НА РОЗВИТОК',
+        jarLabel: 'БАНКА',
+        monoDesc: 'Підтримати розвиток проєктів та ініціатив можна за допомогою QR-коду або перейшовши за посиланням.',
+        monoCta: '[ ПОПОВНИТИ БАНКУ ]',
+        copyright: '© 2026 АНДРІЙ ТАБОРОВ',
+        portrait01: 'ПОРТРЕТ // 01',
+        stage02: 'СЦЕНА // БАС // 02',
+        btnStage: '[ СЦЕНА / БАС ]',
+        btnPortrait: '[ ПОРТРЕТ ]',
+        awaitingFile: '[ ОЧІКУЄ ФАЙЛ ]',
+        imgAlt: 'Андрій Таборов'
+      }
+    };
+
+    function detectDefaultLang() {
+      try {
+        const saved = localStorage.getItem('lang');
+        if (saved === 'en' || saved === 'uk') return saved;
+      } catch (e) {}
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const uaZones = ['Europe/Kyiv', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Simferopol'];
+        if (uaZones.includes(tz)) return 'uk';
+      } catch (e) {}
+
+      return 'en';
+    }
+
+    let currentLang = detectDefaultLang();
     let isStageMode = false;
+
+    function setLang(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try {
+        localStorage.setItem('lang', lang);
+      } catch (e) {}
+      renderLang();
+    }
+
+    function renderLang() {
+      const d = I18N[currentLang];
+      document.documentElement.lang = d.htmlLang;
+      document.title = d.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (d[key] !== undefined) el.textContent = d[key];
+      });
+
+      document.getElementById('bioPara1').innerHTML = d.bioPara1;
+      document.getElementById('bioPara2').innerHTML = d.bioPara2;
+      document.getElementById('padStory').innerHTML = d.padStory;
+      document.getElementById('monoDesc').textContent = d.monoDesc;
+      document.getElementById('mainPhoto').alt = d.imgAlt;
+
+      document.getElementById('langEn').setAttribute('aria-pressed', currentLang === 'en');
+      document.getElementById('langUk').setAttribute('aria-pressed', currentLang === 'uk');
+
+      const label = document.getElementById('photoLabel');
+      const btn = document.getElementById('togglePhotoBtn');
+      if (isStageMode) {
+        label.textContent = d.stage02;
+        btn.textContent = d.btnPortrait;
+      } else {
+        label.textContent = d.portrait01;
+        btn.textContent = d.btnStage;
+      }
+    }
 
     function togglePhoto() {
       const img = document.getElementById('mainPhoto');
-      const label = document.getElementById('photoLabel');
-      const btn = document.getElementById('togglePhotoBtn');
       const fallback = document.getElementById('photoFallback');
 
       isStageMode = !isStageMode;
@@ -280,14 +366,11 @@
       if (isStageMode) {
         img.src = 'bass.jpg';
         img.onerror = () => handleMissingImg(img, 'bass.jpg');
-        label.textContent = 'СЦЕНА // БАС // 02';
-        btn.textContent = '[ ПОРТРЕТ ]';
       } else {
         img.src = 'portrait.jpg';
         img.onerror = () => handleMissingImg(img, 'portrait.jpg');
-        label.textContent = 'ПОРТРЕТ // 01';
-        btn.textContent = '[ СЦЕНА / БАС ]';
       }
+      renderLang();
     }
 
     function handleMissingImg(imgEl, filename) {
@@ -302,6 +385,8 @@
       const parent = imgEl.parentElement;
       parent.innerHTML = `<span class="font-mono-tech text-xs text-zinc-400 text-center px-2">${filename}</span>`;
     }
+
+    renderLang();
   </script>
 </body>
 </html>
