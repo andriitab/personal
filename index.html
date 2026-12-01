@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #141414;
@@ -15,7 +15,7 @@
       --border-line: rgba(255, 255, 255, 0.14);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       border-radius: 0px !important;
     }
@@ -100,6 +100,72 @@
       color: #000000;
       border-color: #ffffff;
     }
+
+    .pad-badge {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px 5px;
+      max-width: 240px;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .pad-badge::before {
+      content: "";
+      position: absolute;
+      inset: -4px 12px;
+      background: radial-gradient(circle, rgba(162, 223, 83, 0.14) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .pad-wordmark {
+      position: relative;
+      font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Arial, sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #f4f4f5;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pad-badge:hover .pad-wordmark {
+      transform: translateY(-1px);
+    }
+
+    .pad-wordmark .pad-accent {
+      color: #a2df53;
+    }
+
+    .pad-dots {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pad-dots i {
+      display: block;
+      width: 3.5px;
+      height: 3.5px;
+      background: rgba(162, 223, 83, 0.35);
+    }
+
+    .pad-dots i.active {
+      background: #a2df53;
+      transform: scale(1.25);
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -180,39 +246,41 @@
       <div class="flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-black/40">
 
         <!-- Intro Text & Bio -->
-        <div class="pb-6 sm:pb-8 border-b border-strict">
+        <div class="pb-5 sm:pb-6 border-b border-strict">
           <h2 data-i18n="roleTitle" class="font-mono-tech text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-semibold mb-3">
             MUSICIAN, MINISTER
           </h2>
 
           <p id="bioPara1" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-3"></p>
 
-          <p id="bioPara2" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-4"></p>
+          <p id="bioPara2" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-3"></p>
 
           <!-- Логотип F.Worship без рамки -->
-          <div class="pt-1 pb-4 flex justify-center">
+          <div class="py-2 flex justify-center">
             <a href="https://andriitab.github.io/fworship/" target="_blank" rel="noopener noreferrer"
-               class="block w-[70%] text-center group">
+               class="block w-[56%] max-w-[210px] text-center group">
               <img src="logo-fworship.png" alt="F.Worship" class="w-full h-auto object-contain filter brightness-90 group-hover:brightness-100 transition-all" />
             </a>
           </div>
 
           <!-- Розповідь про Living Pad -->
-          <p id="padStory" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mb-4"></p>
+          <p id="padStory" class="text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal mt-2 mb-2"></p>
 
-          <!-- Логотип Living Pad без рамки, майже на всю ширину колонки -->
+          <!-- Компактний wordmark Living Pad у фірмовому шрифті -->
           <div class="pt-1 flex justify-center">
             <a href="https://andriitab.github.io/padapp/" target="_blank" rel="noopener noreferrer"
-               class="block w-[80%] max-w-full text-center group" title="Living Pad">
-              <img src="https://andriitab.github.io/padapp/pad-logo-wordmark.png" alt="Living Pad"
-                   class="w-full h-auto mx-auto object-contain filter brightness-90 group-hover:brightness-100 transition-all" />
+               class="pad-badge" title="Living Pad" aria-label="Living Pad">
+              <span class="pad-wordmark">Living <span class="pad-accent">Pad</span></span>
+              <span class="pad-dots" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i class="active"></i><i></i><i></i><i></i><i></i>
+              </span>
             </a>
           </div>
         </div>
 
         <!-- Monobank QR -->
-        <div class="pt-6 sm:pt-8 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-4">
+        <div class="pt-5 sm:pt-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3.5">
             <span data-i18n="monoLabel" class="font-mono-tech text-xs tracking-[0.2em] uppercase text-zinc-400">
               MONOBANK // SUPPORT
             </span>
@@ -223,21 +291,28 @@
 
           <div class="flex flex-row items-center gap-5 bg-black/30 p-4 border border-strict">
             <!-- QR-код зліва -->
-            <div class="w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
-              <a href="https://send.monobank.ua/jar/5ghiM5J4jj" target="_blank" rel="noopener noreferrer" class="block w-full h-full flex items-center justify-center cursor-pointer group" title="Monobank Jar">
-                <img src="qr-mono.png"
-                     alt="QR Monobank"
-                     class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-105"
-                     onerror="handleMissingQr(this, 'qr-mono.png')" />
-              </a>
+            <div class="w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center bg-white p-2">
+              <a href="https://send.monobank.ua/jar/5ghiM5J4jj" target="_blank" rel="noopener noreferrer"
+                 id="qrJarMount"
+                 class="qr-box block w-full h-full flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105"
+                 title="Monobank Jar — На розвиток"
+                 aria-label="QR Monobank — На розвиток"></a>
             </div>
 
             <!-- Пояснення праворуч -->
-            <div class="flex flex-col justify-center">
-              <p id="monoDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-3"></p>
-              <a href="https://send.monobank.ua/jar/5fWd6s7B8V" target="_blank" rel="noopener noreferrer"
+            <div class="flex flex-col justify-center min-w-0 flex-1">
+              <p id="monoDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-2.5"></p>
+              <div class="flex flex-wrap items-center gap-2 mb-3 font-mono-tech text-[11px] text-zinc-300">
+                <span data-i18n="cardLabel" class="text-zinc-500"></span>
+                <span class="text-white select-all">4874 1000 3580 0385</span>
+                <button type="button" id="copyCardBtn" onclick="copyJarCard()"
+                        class="btn-strict font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 cursor-pointer">
+                  COPY
+                </button>
+              </div>
+              <a href="https://send.monobank.ua/jar/5ghiM5J4jj" target="_blank" rel="noopener noreferrer"
                  data-i18n="monoCta"
-                 class="font-mono-tech text-[11px] sm:text-xs text-white underline underline-offset-4 hover:text-zinc-300 transition-colors inline-flex items-center gap-1">
+                 class="font-mono-tech text-[11px] sm:text-xs text-white underline underline-offset-4 hover:text-zinc-300 transition-colors inline-flex items-center gap-1 w-fit">
                 <span>[ OPEN JAR ]</span>
               </a>
             </div>
@@ -255,6 +330,9 @@
   </footer>
 
   <script>
+    const JAR_URL = 'https://send.monobank.ua/jar/5ghiM5J4jj';
+    const JAR_CARD = '4874100035800385';
+
     const I18N = {
       en: {
         htmlLang: 'en',
@@ -266,7 +344,10 @@
         padStory: 'Alongside live worship, he built <a href="https://andriitab.github.io/padapp/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-white hover:text-zinc-300">Living Pad</a>—a generative, living backdrop shaped with shifting harmonic layers and bright, shimmering accents like ions in motion, creating a deep atmosphere of worship while leaving room for other instruments.',
         monoLabel: 'MONOBANK // SUPPORT',
         jarLabel: 'JAR',
-        monoDesc: 'You can support the development of projects and initiatives via the QR code or by following the link.',
+        monoDesc: 'You can support project development via the QR code, card number, or jar link.',
+        cardLabel: 'CARD:',
+        copyBtn: 'COPY',
+        copiedBtn: 'COPIED',
         monoCta: '[ OPEN JAR ]',
         copyright: '© 2026 ANDRII TABOROV',
         portrait01: 'PORTRAIT // 01',
@@ -286,7 +367,10 @@
         padStory: 'Для живої гри та поклоніння він також створив сайт <a href="https://andriitab.github.io/padapp/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-white hover:text-zinc-300">Living Pad</a> — живий генеративний фон із рухомими шарами та легкими спалахами-іонами, що формує глибоку атмосферу поклоніння й залишає простір для інших інструментів.',
         monoLabel: 'MONOBANK // НА РОЗВИТОК',
         jarLabel: 'БАНКА',
-        monoDesc: 'Підтримати розвиток проєктів та ініціатив можна за допомогою QR-коду або перейшовши за посиланням.',
+        monoDesc: 'Підтримати розвиток проєктів та ініціатив можна за допомогою QR-коду, картки або посилання на Банку.',
+        cardLabel: 'КАРТКА:',
+        copyBtn: 'КОПІЮВАТИ',
+        copiedBtn: 'СКОПІЙОВАНО',
         monoCta: '[ ПОПОВНИТИ БАНКУ ]',
         copyright: '© 2026 АНДРІЙ ТАБОРОВ',
         portrait01: 'ПОРТРЕТ // 01',
@@ -297,6 +381,151 @@
         imgAlt: 'Андрій Таборов'
       }
     };
+
+    function buildQrSvg(text) {
+      const size = 25;
+      const M = Array.from({ length: size }, () => Array(size).fill(null));
+      const res = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function finder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            M[rr][cc] = inBox && (border || inner);
+            res[rr][cc] = true;
+          }
+        }
+      }
+
+      finder(0, 0);
+      finder(0, size - 7);
+      finder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        M[6][i] = i % 2 === 0;
+        res[6][i] = true;
+        M[i][6] = i % 2 === 0;
+        res[i][6] = true;
+      }
+
+      for (let r = 16; r <= 20; r++) {
+        for (let c = 16; c <= 20; c++) {
+          const dr = Math.abs(r - 18), dc = Math.abs(c - 18);
+          M[r][c] = dr === 2 || dc === 2 || (dr === 0 && dc === 0);
+          res[r][c] = true;
+        }
+      }
+
+      M[size - 8][8] = true;
+      res[size - 8][8] = true;
+      for (let i = 0; i < 9; i++) {
+        if (i !== 6) {
+          res[8][i] = true;
+          res[i][8] = true;
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        res[8][size - 1 - i] = true;
+        res[size - 1 - i][8] = true;
+      }
+
+      const bytes = new TextEncoder().encode(text);
+      const bits = [];
+      const pushBits = (v, n) => {
+        for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1);
+      };
+      pushBits(4, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      while (bits.length < 352 && bits.length % 8 !== 0) bits.push(0);
+      const padBytes = [0xEC, 0x11];
+      let pi = 0;
+      while (bits.length < 352) {
+        pushBits(padBytes[pi % 2], 8);
+        pi++;
+      }
+
+      const gfExp = new Uint8Array(512), gfLog = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        gfExp[i] = x;
+        gfLog[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+      const gfMul = (a, b) => (a && b) ? gfExp[(gfLog[a] + gfLog[b]) % 255] : 0;
+
+      function rsEncode(data, ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const f = gfExp[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], f);
+          }
+          poly = next;
+        }
+        const msg = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = msg[i];
+          if (coef !== 0) {
+            for (let j = 0; j < poly.length; j++) msg[i + j] ^= gfMul(poly[j], coef);
+          }
+        }
+        return msg.slice(data.length);
+      }
+
+      const dBytes = [];
+      for (let i = 0; i < 352; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        dBytes.push(v);
+      }
+      const ecBytes = rsEncode(dBytes, 10);
+      const stream = [];
+      for (const b of dBytes) for (let j = 7; j >= 0; j--) stream.push((b >> j) & 1);
+      for (const b of ecBytes) for (let j = 7; j >= 0; j--) stream.push((b >> j) & 1);
+
+      let idx = 0, up = true;
+      for (let c = size - 1; c > 0; c -= 2) {
+        if (c === 6) c--;
+        for (let k = 0; k < size; k++) {
+          const r = up ? (size - 1 - k) : k;
+          for (let dc = 0; dc < 2; dc++) {
+            const cc = c - dc;
+            if (!res[r][cc]) {
+              const bit = stream[idx++] || 0;
+              const mask = ((r + cc) % 2 === 0) ? 1 : 0;
+              M[r][cc] = (bit ^ mask) === 1;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+      const p1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const p2 = [[24,8],[23,8],[22,8],[21,8],[20,8],[19,8],[18,8],[8,17],[8,18],[8,19],[8,20],[8,21],[8,22],[8,23],[8,24]];
+      for (let i = 0; i < 15; i++) {
+        const v = fmtBits[i] === 1;
+        M[p1[i][0]][p1[i][1]] = v;
+        M[p2[i][0]][p2[i][1]] = v;
+      }
+
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (M[r][c]) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#000"/>`;
+        }
+      }
+      return `<svg viewBox="-1 -1 ${size + 2} ${size + 2}" shape-rendering="crispEdges" role="img" aria-label="QR code">${rects}</svg>`;
+    }
 
     function detectDefaultLang() {
       try {
@@ -341,6 +570,11 @@
       document.getElementById('monoDesc').textContent = d.monoDesc;
       document.getElementById('mainPhoto').alt = d.imgAlt;
 
+      const copyBtn = document.getElementById('copyCardBtn');
+      if (copyBtn && !copyBtn.dataset.copied) {
+        copyBtn.textContent = d.copyBtn;
+      }
+
       document.getElementById('langEn').setAttribute('aria-pressed', currentLang === 'en');
       document.getElementById('langUk').setAttribute('aria-pressed', currentLang === 'uk');
 
@@ -352,6 +586,21 @@
       } else {
         label.textContent = d.portrait01;
         btn.textContent = d.btnStage;
+      }
+    }
+
+    function copyJarCard() {
+      const btn = document.getElementById('copyCardBtn');
+      const mark = () => {
+        btn.dataset.copied = '1';
+        btn.textContent = I18N[currentLang].copiedBtn;
+        setTimeout(() => {
+          delete btn.dataset.copied;
+          btn.textContent = I18N[currentLang].copyBtn;
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(JAR_CARD).then(mark).catch(() => {});
       }
     }
 
@@ -381,11 +630,7 @@
       fallback.classList.remove('hidden');
     }
 
-    function handleMissingQr(imgEl, filename) {
-      const parent = imgEl.parentElement;
-      parent.innerHTML = `<span class="font-mono-tech text-xs text-zinc-400 text-center px-2">${filename}</span>`;
-    }
-
+    document.getElementById('qrJarMount').innerHTML = buildQrSvg(JAR_URL);
     renderLang();
   </script>
 </body>
