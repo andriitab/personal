@@ -46,14 +46,14 @@
     .portrait-stage {
       position: relative;
       width: 100%;
-      height: 450px;
+      height: 390px;
       overflow: hidden;
       background: #0c0c0c;
     }
 
     @media (min-width: 768px) {
       .portrait-stage {
-        height: 480px;
+        height: 620px;
       }
     }
 
@@ -114,12 +114,27 @@
     .tool-card {
       border: 1px solid var(--border-line);
       background: rgba(255, 255, 255, 0.02);
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
 
-    .tool-card:hover {
-      border-color: rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.04);
+    .tool-card-aurora {
+      border-color: rgba(125, 211, 252, 0.26);
+      background: linear-gradient(90deg, rgba(125, 211, 252, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .tool-card-aurora:hover {
+      border-color: rgba(125, 211, 252, 0.55);
+      background: linear-gradient(90deg, rgba(125, 211, 252, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    .tool-card-living {
+      border-color: rgba(162, 223, 83, 0.26);
+      background: linear-gradient(90deg, rgba(162, 223, 83, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .tool-card-living:hover {
+      border-color: rgba(162, 223, 83, 0.55);
+      background: linear-gradient(90deg, rgba(162, 223, 83, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
     }
 
     .pad-wordmark {
@@ -190,7 +205,7 @@
   <main class="w-full max-w-6xl mx-auto px-5 sm:px-8 my-0 flex-1">
     <div class="grid-frame w-full grid grid-cols-1 md:grid-cols-2 items-start">
 
-      <!-- LEFT COLUMN: FIXED / STICKY PORTRAIT + SUPPORT BLOCK -->
+      <!-- LEFT COLUMN: STICKY PORTRAIT + SUPPORT BLOCK -->
       <div class="flex flex-col border-b md:border-b-0 md:border-r border-strict md:sticky md:top-6 md:self-start">
         <div class="px-5 py-3 border-b border-strict flex items-center justify-between bg-black/50">
           <span id="photoLabel" class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-zinc-400">
@@ -283,20 +298,20 @@
           <div class="space-y-3">
             <!-- Aurora Pad -->
             <a href="https://andriitab.github.io/aurorapad/" target="_blank" rel="noopener noreferrer"
-               class="tool-card block p-3.5">
+               class="tool-card tool-card-aurora block p-3.5">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="pad-wordmark">Aurora <span class="aurora-accent">Pad</span></span>
-                <span class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-zinc-400">[ OPEN ]</span>
+                <span class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-sky-300/90">[ OPEN ]</span>
               </div>
               <p id="auroraDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
             </a>
 
             <!-- Living Pad -->
             <a href="https://andriitab.github.io/livingpad/" target="_blank" rel="noopener noreferrer"
-               class="tool-card block p-3.5">
+               class="tool-card tool-card-living block p-3.5">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="pad-wordmark">Living <span class="pad-accent">Pad</span></span>
-                <span class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-zinc-400">[ OPEN ]</span>
+                <span class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-lime-300/90">[ OPEN ]</span>
               </div>
               <p id="livingDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
             </a>
