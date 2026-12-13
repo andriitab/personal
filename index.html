@@ -45,14 +45,18 @@
     .portrait-stage {
       position: relative;
       width: 100%;
-      min-height: 360px;
+      height: 390px;
       overflow: hidden;
       background: #0c0c0c;
     }
 
+    @media (min-width: 768px) {
+      .portrait-stage {
+        height: 410px;
+      }
+    }
+
     .portrait-stage img {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
@@ -67,8 +71,8 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.12) 0%,
-        rgba(0, 0, 0, 0) 48%,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0) 45%,
         rgba(0, 0, 0, 0.85) 100%
       );
       pointer-events: none;
@@ -183,10 +187,10 @@
 
   <!-- MAIN 2-COLUMN CARD -->
   <main class="w-full max-w-6xl mx-auto px-5 sm:px-8 my-0 flex-1">
-    <div class="grid-frame w-full grid grid-cols-1 md:grid-cols-2 items-stretch">
+    <div class="grid-frame w-full grid grid-cols-1 md:grid-cols-2 items-start">
 
-      <!-- LEFT COLUMN: PORTRAIT EXPANDED TO FILL HEIGHT WITH SUPPORT BLOCK BELOW -->
-      <div class="flex flex-col justify-between border-b md:border-b-0 md:border-r border-strict">
+      <!-- LEFT COLUMN: FIXED / STICKY PORTRAIT + SUPPORT BLOCK -->
+      <div class="flex flex-col border-b md:border-b-0 md:border-r border-strict md:sticky md:top-6 md:self-start">
         <div class="px-5 py-3 border-b border-strict flex items-center justify-between bg-black/50">
           <span id="photoLabel" class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-zinc-400">
             PORTRAIT // 01
@@ -197,7 +201,7 @@
           </button>
         </div>
 
-        <div class="portrait-stage flex-1 flex items-center justify-center cursor-pointer group border-b border-strict"
+        <div class="portrait-stage flex items-center justify-center cursor-pointer group border-b border-strict"
              onclick="window.open('https://t.me/ANDRII_TABOROV', '_blank')">
           <img id="mainPhoto"
                src="portrait.jpg"
@@ -240,7 +244,7 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: BIO + WEB TOOLS BLOCK -->
+      <!-- RIGHT COLUMN: SCROLLABLE BIO + WEB TOOLS BLOCK -->
       <div class="flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-black/40">
 
         <!-- Intro Text & Bio -->
@@ -256,7 +260,7 @@
           <!-- Збільшений логотип F.Worship без рамки -->
           <div class="pt-3 pb-1 flex justify-center">
             <a href="https://andriitab.github.io/fworship/" target="_blank" rel="noopener noreferrer"
-               class="block w-[72%] max-w-[290px] text-center group">
+               class="block w-[68%] max-w-[260px] text-center group">
               <img src="logo-fworship.png" alt="F.Worship" class="w-full h-auto object-contain filter brightness-95 group-hover:brightness-105 transition-all" />
             </a>
           </div>
