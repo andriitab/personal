@@ -147,6 +147,16 @@
       background: linear-gradient(90deg, rgba(192, 132, 252, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
     }
 
+    .tool-card-orbital {
+      border-color: rgba(56, 189, 248, 0.30);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .tool-card-orbital:hover {
+      border-color: rgba(56, 189, 248, 0.62);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
     .pad-wordmark {
       font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Arial, sans-serif;
       font-weight: 700;
@@ -166,6 +176,10 @@
 
     .pad-wordmark .harmony-accent {
       color: #c084fc;
+    }
+
+    .pad-wordmark .orbital-accent {
+      color: #38bdf8;
     }
 
     .qr-box svg {
@@ -330,6 +344,16 @@
               <p id="livingDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
             </a>
 
+            <!-- Orbital Pad -->
+            <a href="https://andriitab.github.io/orbitalpad/" target="_blank" rel="noopener noreferrer"
+               class="tool-card tool-card-orbital block p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="pad-wordmark">Orbital <span class="orbital-accent">Pad</span></span>
+                <span class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-sky-400/90">[ OPEN ]</span>
+              </div>
+              <p id="orbitalDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
+            </a>
+
             <!-- Harmony Pad -->
             <a href="https://andriitab.github.io/harmonypad/" target="_blank" rel="noopener noreferrer"
                class="tool-card tool-card-harmony block p-3.5">
@@ -381,6 +405,7 @@
         toolsIntro: 'A focused collection of lightweight browser-based instruments and utilities built for live rehearsal, stage accompaniment, and everyday music workflows.',
         auroraDesc: 'Northern ambient synthesizer in the browser with keys, modes, layer sliders, Sky Shift, and the Horizon control—designed to leave space for acoustic guitar and piano.',
         livingDesc: 'Generative live ambient backdrop with shifting harmonic layers and bright accents shaped for worship and rehearsal rooms.',
+        orbitalDesc: 'Retro-futuristic browser space ambient drone pad with an orbital key wheel, modes, course shift modes (Direct, Orbital, Warp), 7 channels, and bilingual EN/UA interface.',
         harmonyDesc: 'Low-GPU browser generative harmonic ambient pad for live performance with chord wheels, next-step modifiers (sus2, sus4, maj7, 7, 9, 11), multi-voice mix, Space, Horizon, and offline PWA support.',
         upcomingLabel: 'MORE WEB TOOLS // PLANNED',
         upcomingDesc: 'Additional browser instruments and rehearsal utilities will be added here as they ship.',
@@ -409,6 +434,7 @@
         toolsIntro: 'Окремий блок легких браузерних інструментів та утиліт для репетицій, живої гри та музичної роботи без зайвого ускладнення.',
         auroraDesc: 'Генератор північного ембієнту в браузері з вибором тональностей і ладів, балансом шарів, Sky Shift та регулятором Horizon — залишає простір для гітари й фортепіано.',
         livingDesc: 'Попередній живий генеративний фон із рухомими гармонійними шарами та акцентами для репетицій і поклоніння.',
+        orbitalDesc: 'Ретрофутуристичний космічний генератор дронового ембієнту в браузері з орбітальним колом тональностей, ладами, режимами зміни курсу (Прямо, Орбіта, Гіперстрибок), 7 каналами та перемикачем EN/UA.',
         harmonyDesc: 'Браузерний генеративний гармонічний ембієнт-пад для живого виконання з низьким навантаженням на GPU: коло акордів, модифікатори наступного кроку (sus2, sus4, maj7, 7, 9, 11), голоси, Простір, Горизонт та офлайн-режим.',
         upcomingLabel: 'НАСТУПНІ ІНСТРУМЕНТИ // В ПЛАНАХ',
         upcomingDesc: 'Сюди додаватимуться нові браузерні інструменти та репетиційні утиліти в міру готовності.',
@@ -614,6 +640,7 @@
       document.getElementById('toolsIntro').textContent = d.toolsIntro;
       document.getElementById('auroraDesc').textContent = d.auroraDesc;
       document.getElementById('livingDesc').textContent = d.livingDesc;
+      document.getElementById('orbitalDesc').textContent = d.orbitalDesc;
       document.getElementById('harmonyDesc').textContent = d.harmonyDesc;
       document.getElementById('upcomingDesc').textContent = d.upcomingDesc;
       document.getElementById('monoDesc').textContent = d.monoDesc;
