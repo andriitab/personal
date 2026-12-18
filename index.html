@@ -157,6 +157,28 @@
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
     }
 
+    .tool-card-monolith {
+      border-color: rgba(244, 188, 124, 0.34);
+      background: linear-gradient(90deg, rgba(244, 188, 124, 0.12) 0%, rgba(128, 216, 236, 0.05) 100%);
+    }
+
+    .tool-card-monolith:hover {
+      border-color: rgba(244, 188, 124, 0.65);
+      background: linear-gradient(90deg, rgba(244, 188, 124, 0.18) 0%, rgba(128, 216, 236, 0.09) 100%);
+    }
+
+    .tool-release-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+
+    .tool-card[data-expanded="true"] .tool-release-body {
+      max-height: 420px;
+      opacity: 1;
+    }
+
     .pad-wordmark {
       font-family: "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Arial, sans-serif;
       font-weight: 700;
@@ -180,6 +202,10 @@
 
     .pad-wordmark .orbital-accent {
       color: #38bdf8;
+    }
+
+    .pad-wordmark .monolith-accent {
+      color: #f4bc7c;
     }
 
     .qr-box svg {
@@ -323,7 +349,31 @@
 
           <p id="toolsIntro" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4"></p>
 
-          <div class="space-y-3">
+          <div class="space-y-3" id="toolsList">
+            <!-- Monolith Pad (latest: expanded by default; collapses to match others when a newer tool is added) -->
+            <div class="tool-card tool-card-monolith p-3.5" data-tool-card data-expanded="true">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <a href="https://andriitab.github.io/monolithpad/" target="_blank" rel="noopener noreferrer"
+                   class="pad-wordmark hover:opacity-90 transition-opacity">Monolith <span class="monolith-accent">Pad</span></a>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-toggle-release
+                          class="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-amber-200/80 hover:text-white cursor-pointer"
+                          aria-expanded="true"></button>
+                  <a href="https://andriitab.github.io/monolithpad/" target="_blank" rel="noopener noreferrer"
+                     class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-amber-200/95 hover:text-white">[ OPEN ]</a>
+                </div>
+              </div>
+              <div class="mt-2 mb-2 border border-white/10 overflow-hidden bg-black/50">
+                <img src="monolith-pad.png" alt="Monolith Pad" class="w-full max-h-60 object-cover object-top block" />
+              </div>
+              <p id="monolithDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
+              <div class="tool-release-body mt-2.5 pt-2.5 border-t border-white/10">
+                <div class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-amber-200/85 mb-1" id="monolithReleaseTag"></div>
+                <p id="monolithReleaseNote" class="text-xs text-zinc-300 leading-relaxed mb-1.5"></p>
+                <p id="monolithLayersNote" class="text-[11px] text-zinc-400 leading-relaxed"></p>
+              </div>
+            </div>
+
             <!-- Aurora Pad -->
             <a href="https://andriitab.github.io/aurorapad/" target="_blank" rel="noopener noreferrer"
                class="tool-card tool-card-aurora block p-3.5">
@@ -403,6 +453,12 @@
         toolsTitle: 'WEB TOOLS // AUDIO',
         toolsStatus: 'BROWSER APPS',
         toolsIntro: 'A focused collection of lightweight browser-based instruments and utilities built for live rehearsal, stage accompaniment, and everyday music workflows.',
+        monolithDesc: 'Cinematic browser generative soundscape built around an obsidian monolith in a misty valley, with modes, chord wheels, and dynamic bass response.',
+        monolithReleaseTag: 'NEW RELEASE // FEATURED BRIEF',
+        monolithReleaseNote: 'Latest addition to the collection: after 10 seconds without chord changes, the bass recedes over 45 seconds (200 Hz high-pass) and returns when you touch a chord again.',
+        monolithLayersNote: 'Layers: Bass, Chord, Arp, Glimmers (bliky), Artifacts (artifacts), Mist, and Output — with EN/UA support and offline PWA.',
+        toggleCollapse: '[ COLLAPSE ]',
+        toggleExpand: '[ BRIEF ]',
         auroraDesc: 'Northern ambient synthesizer in the browser with keys, modes, layer sliders, Sky Shift, and the Horizon control—designed to leave space for acoustic guitar and piano.',
         livingDesc: 'Generative live ambient backdrop with shifting harmonic layers and bright accents shaped for worship and rehearsal rooms.',
         orbitalDesc: 'Retro-futuristic browser space ambient drone pad with an orbital key wheel, modes, course shift modes (Direct, Orbital, Warp), 7 channels, and bilingual EN/UA interface.',
@@ -432,6 +488,12 @@
         toolsTitle: 'ВЕБІНСТРУМЕНТИ // АУДІО',
         toolsStatus: 'БРАУЗЕРНІ ДОДАТКИ',
         toolsIntro: 'Окремий блок легких браузерних інструментів та утиліт для репетицій, живої гри та музичної роботи без зайвого ускладнення.',
+        monolithDesc: 'Кінематографічний генеративний саундскейп у браузері навколо обсидіанового моноліта в туманній долині — з ладами, акордами та живою реакцією басу.',
+        monolithReleaseTag: 'НОВИЙ РЕЛІЗ // ПУБЛІКАЦІЯ',
+        monolithReleaseNote: 'Найсвіжіший інструмент у добірці: після 10 секунд без зміни акорду бас за 45 секунд відходить у тінь (хайпас 200 Гц) і знову виходить наперед від дотику.',
+        monolithLayersNote: 'Шари: Бас, Акорд, Арп, Бліки, Артефакти, Туман і Вихід — з перемикачем UA/EN та офлайн-режимом PWA.',
+        toggleCollapse: '[ ЗГОРНУТИ ]',
+        toggleExpand: '[ ОГЛЯД ]',
         auroraDesc: 'Генератор північного ембієнту в браузері з вибором тональностей і ладів, балансом шарів, Sky Shift та регулятором Horizon — залишає простір для гітари й фортепіано.',
         livingDesc: 'Попередній живий генеративний фон із рухомими гармонійними шарами та акцентами для репетицій і поклоніння.',
         orbitalDesc: 'Ретрофутуристичний космічний генератор дронового ембієнту в браузері з орбітальним колом тональностей, ладами, режимами зміни курсу (Прямо, Орбіта, Гіперстрибок), 7 каналами та перемикачем EN/UA.',
@@ -638,6 +700,10 @@
       document.getElementById('bioPara1').innerHTML = d.bioPara1;
       document.getElementById('bioPara2').innerHTML = d.bioPara2;
       document.getElementById('toolsIntro').textContent = d.toolsIntro;
+      document.getElementById('monolithDesc').textContent = d.monolithDesc;
+      document.getElementById('monolithReleaseTag').textContent = d.monolithReleaseTag;
+      document.getElementById('monolithReleaseNote').textContent = d.monolithReleaseNote;
+      document.getElementById('monolithLayersNote').textContent = d.monolithLayersNote;
       document.getElementById('auroraDesc').textContent = d.auroraDesc;
       document.getElementById('livingDesc').textContent = d.livingDesc;
       document.getElementById('orbitalDesc').textContent = d.orbitalDesc;
@@ -705,6 +771,37 @@
       nameSpan.textContent = filename;
       fallback.classList.remove('hidden');
     }
+
+    function syncToolCards() {
+      const cards = [...document.querySelectorAll('#toolsList [data-tool-card]')];
+      cards.forEach((card, idx) => {
+        const isLatest = idx === 0;
+        if (!card.dataset.userToggled) {
+          card.dataset.expanded = isLatest ? 'true' : 'false';
+        }
+        const btn = card.querySelector('[data-toggle-release]');
+        if (btn) {
+          const expanded = card.dataset.expanded === 'true';
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.textContent = expanded ? I18N[currentLang].toggleCollapse : I18N[currentLang].toggleExpand;
+          btn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            card.dataset.userToggled = '1';
+            const next = card.dataset.expanded !== 'true';
+            card.dataset.expanded = String(next);
+            btn.setAttribute('aria-expanded', String(next));
+            btn.textContent = next ? I18N[currentLang].toggleCollapse : I18N[currentLang].toggleExpand;
+          };
+        }
+      });
+    }
+
+    const origRenderLang = renderLang;
+    renderLang = function () {
+      origRenderLang();
+      syncToolCards();
+    };
 
     document.getElementById('qrJarMount').innerHTML = buildQrSvg(JAR_URL);
     renderLang();
