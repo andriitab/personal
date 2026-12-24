@@ -265,10 +265,6 @@
           <span id="photoLabel" class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-zinc-400">
             PORTRAIT // 01
           </span>
-          <button id="togglePhotoBtn" onclick="togglePhoto()"
-                  class="btn-strict font-mono-tech text-[10px] tracking-[0.18em] uppercase px-2.5 py-1 cursor-pointer">
-            [ STAGE / BASS ]
-          </button>
         </div>
 
         <div class="portrait-stage flex items-center justify-center cursor-pointer group border-b border-strict"
@@ -472,9 +468,6 @@
         monoCta: '[ OPEN JAR ]',
         copyright: '© 2026 ANDRII TABOROV',
         portrait01: 'PORTRAIT // 01',
-        stage02: 'STAGE // BASS // 02',
-        btnStage: '[ STAGE / BASS ]',
-        btnPortrait: '[ PORTRAIT ]',
         awaitingFile: '[ AWAITING FILE ]',
         imgAlt: 'Andrii Taborov'
       },
@@ -507,9 +500,6 @@
         monoCta: '[ ПОПОВНИТИ БАНКУ ]',
         copyright: '© 2026 АНДРІЙ ТАБОРОВ',
         portrait01: 'ПОРТРЕТ // 01',
-        stage02: 'СЦЕНА // БАС // 02',
-        btnStage: '[ СЦЕНА / БАС ]',
-        btnPortrait: '[ ПОРТРЕТ ]',
         awaitingFile: '[ ОЧІКУЄ ФАЙЛ ]',
         imgAlt: 'Андрій Таборов'
       }
@@ -676,8 +666,6 @@
     }
 
     let currentLang = detectDefaultLang();
-    let isStageMode = false;
-
     function setLang(lang) {
       if (!I18N[lang]) return;
       currentLang = lang;
@@ -721,14 +709,7 @@
       document.getElementById('langUk').setAttribute('aria-pressed', currentLang === 'uk');
 
       const label = document.getElementById('photoLabel');
-      const btn = document.getElementById('togglePhotoBtn');
-      if (isStageMode) {
-        label.textContent = d.stage02;
-        btn.textContent = d.btnPortrait;
-      } else {
-        label.textContent = d.portrait01;
-        btn.textContent = d.btnStage;
-      }
+      if (label) label.textContent = d.portrait01;
     }
 
     function copyJarCard() {
@@ -744,24 +725,6 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(JAR_CARD).then(mark).catch(() => {});
       }
-    }
-
-    function togglePhoto() {
-      const img = document.getElementById('mainPhoto');
-      const fallback = document.getElementById('photoFallback');
-
-      isStageMode = !isStageMode;
-      fallback.classList.add('hidden');
-      img.classList.remove('hidden');
-
-      if (isStageMode) {
-        img.src = 'bass.jpg';
-        img.onerror = () => handleMissingImg(img, 'bass.jpg');
-      } else {
-        img.src = 'portrait.jpg';
-        img.onerror = () => handleMissingImg(img, 'portrait.jpg');
-      }
-      renderLang();
     }
 
     function handleMissingImg(imgEl, filename) {
