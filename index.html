@@ -36,7 +36,7 @@
 
     .grid-frame {
       border: 1px solid var(--border-line);
-      background: rgba(10, 10, 10, 0.72);
+      background: #080808;
     }
 
     .border-strict {
@@ -48,7 +48,7 @@
       width: 100%;
       height: 390px;
       overflow: hidden;
-      background: #0c0c0c;
+      background: #080808;
     }
 
     @media (min-width: 768px) {
@@ -260,7 +260,7 @@
     <div class="grid-frame w-full grid grid-cols-1 md:grid-cols-2 items-start">
 
       <!-- LEFT COLUMN: STICKY PORTRAIT + SUPPORT BLOCK -->
-      <div class="flex flex-col border-b md:border-b-0 md:border-r border-strict md:sticky md:top-6 md:self-start">
+      <div class="flex flex-col border-b md:border-b-0 border-strict md:sticky md:top-6 md:self-start">
         <!-- <div class="px-5 py-3 border-b border-strict flex items-center justify-between bg-black/50">
           <span id="photoLabel" class="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-zinc-400">
             PORTRAIT // 01
@@ -282,7 +282,7 @@
         </div>
 
         <!-- Monobank QR under Photo -->
-        <div class="p-5 sm:p-6 bg-black/50 flex flex-row items-center gap-4 sm:gap-5">
+        <div class="p-5 sm:p-6 bg-transparent flex flex-row items-center gap-4 sm:gap-5">
           <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center bg-white p-2">
             <a href="https://send.monobank.ua/jar/5ghiM5J4jj" target="_blank" rel="noopener noreferrer"
                id="qrJarMount"
@@ -311,10 +311,10 @@
       </div>
 
       <!-- RIGHT COLUMN: SCROLLABLE BIO + WEB TOOLS BLOCK -->
-      <div class="flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-black/40">
+      <div class="flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-transparent md:border-l border-strict">
 
         <!-- Intro Text & Bio -->
-        <div class="pb-5 sm:pb-6 border-b border-strict">
+        <div class="pb-5 sm:pb-6">
           <h2 data-i18n="roleTitle" class="font-mono-tech text-xs sm:text-sm tracking-[0.2em] uppercase text-white font-semibold mb-3">
             MUSICIAN, MINISTER
           </h2>
